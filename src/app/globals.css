@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-db-bg: #0E1117;
+  --color-db-bg2: #151922;
+  --color-db-bg3: #1C2333;
+  --color-db-bg4: #222B3D;
+  --color-db-bg5: #2A3347;
+  --color-db-red: #FF3621;
+  --color-db-red2: #FF5A45;
+  --color-db-red-dim: rgba(255, 54, 33, 0.12);
+  --color-db-red-glow: rgba(255, 54, 33, 0.25);
+  --color-db-green: #26D07C;
+  --color-db-green-dim: rgba(38, 208, 124, 0.1);
+  --color-db-amber: #F5A623;
+  --color-db-amber-dim: rgba(245, 166, 35, 0.1);
+  --color-db-blue: #4A9EFF;
+  --color-db-blue-dim: rgba(74, 158, 255, 0.1);
+  --color-db-purple: #A78BFA;
+  --color-db-purple-dim: rgba(167, 139, 250, 0.1);
+  --color-db-cyan: #22D3EE;
+  --color-db-cyan-dim: rgba(34, 211, 238, 0.1);
+  --color-db-text: #F0F4FF;
+  --color-db-text2: #9FAFC4;
+  --color-db-text3: #5C6B85;
+  --color-db-border: rgba(255, 255, 255, 0.07);
+  --color-db-border2: rgba(255, 255, 255, 0.13);
+  --color-db-border3: rgba(255, 255, 255, 0.2);
+  --font-sans: 'Figtree', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --sidebar: 240px;
+  --hdr: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-db-bg);
+  color: var(--color-db-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-db-bg5); border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-up { animation: fadeUp 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-fade-in { animation: fadeIn 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
