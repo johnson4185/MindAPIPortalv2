@@ -4,7 +4,7 @@ import { usePublishStore } from '@/store/usePublishStore'
 import { Button } from '@/components/ui/Button'
 import { Select } from '@/components/ui/Select'
 import { Input } from '@/components/ui/Input'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2, MoveRight } from 'lucide-react'
 import { useState } from 'react'
 
 type TransformAction = 'add-header' | 'remove-header' | 'rename-header' | 'mask-field' | 'add-query-param' | 'inject-correlation-id'
@@ -75,7 +75,7 @@ export function Step7Transforms() {
               </span>
               <span className="text-xs font-mono text-db-text2">{rule.action}</span>
               <span className="text-sm font-mono text-db-text">{rule.field}</span>
-              {rule.value && <span className="text-xs text-db-text3">→ {rule.value}</span>}
+              {rule.value && <span className="flex items-center gap-1 text-xs text-db-text3"><MoveRight size={11} /> {rule.value}</span>}
               <button className="ml-auto p-1 hover:bg-db-bg4 rounded text-db-text3 hover:text-db-red2 transition-colors" onClick={() => removeTransformRule(rule.id)}>
                 <Trash2 size={13} />
               </button>

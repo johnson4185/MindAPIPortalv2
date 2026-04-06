@@ -2,25 +2,15 @@
 
 import { mockPlugins } from '@/lib/mock/data/plugins.mock'
 import { PluginCard } from '@/components/shared/PluginCard'
+import { usePublishStore } from '@/store/usePublishStore'
 import { useState } from 'react'
 import type { PluginCategory } from '@/types/plugin.types'
 
 const categories: PluginCategory[] = ['auth', 'traffic', 'transform', 'security', 'observability']
 
 export function Step8Plugins() {
-  const [enabledIds, setEnabledIds] = useState<Set<string>>(
-    new Set(mockPlugins.filter((p) => p.enabled).map((p) => p.id))
-  )
+  const { selectedPluginIds, togglePlugin } = usePublishStore()
   const [filter, setFilter] = useState<string>('all')
-
-  const toggle = (id: string) => {
-    setEnabledIds((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  }
 
   const filtered = filter === 'all' ? mockPlugins : mockPlugins.filter((p) => p.category === filter)
 
@@ -28,15 +18,15 @@ export function Step8Plugins() {
     <div className="space-y-5">
       <div>
         <h2 className="text-base font-bold text-db-text">Plugins</h2>
-        <p className="text-sm text-db-text3 mt-1">{enabledIds.size} plugins enabled</p>
+        <p className="text-sm text-db-text3 mt-1">{selectedPluginIds.size} plugins will be applied to this API</p>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 flex-wrap">
         {['all', ...categories].map((cat) => (
           <button
             key={cat}
             onClick={() => setFilter(cat)}
-            className={`px-3 py-1.5 rounded-md text-xs font-semibold capitalize transition-all ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold capitalize transition-all ${
               filter === cat ? 'bg-db-red text-white' : 'bg-db-bg3 text-db-text3 hover:text-db-text'
             }`}
           >
@@ -53,8 +43,8 @@ export function Step8Plugins() {
             icon={plugin.icon}
             description={plugin.description}
             category={plugin.category}
-            enabled={enabledIds.has(plugin.id)}
-            onToggle={() => toggle(plugin.id)}
+            enabled={selectedPluginIds.has(plugin.id)}
+            onToggle={() => togglePlugin(plugin.id)}
           />
         ))}
       </div>

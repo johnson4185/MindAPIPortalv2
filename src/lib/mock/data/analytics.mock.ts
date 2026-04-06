@@ -14,9 +14,9 @@ export const mockTrafficData = {
     p99: [180, 220, 195, 260, 210, 170, 250],
   },
   statusBreakdown: [
-    { status: '2xx', count: 16668000, color: '#26D07C' },
-    { status: '4xx', count: 128000, color: '#F5A623' },
-    { status: '5xx', count: 14000, color: '#FF3621' },
+    { status: '2xx', count: 16668000, fill: '#16A34A' },
+    { status: '4xx', count: 128000,   fill: '#D97706' },
+    { status: '5xx', count: 14000,    fill: '#DC2626' },
   ],
   topApis: [
     { name: 'AuthGateway', rpm: 28900, pct: 82 },

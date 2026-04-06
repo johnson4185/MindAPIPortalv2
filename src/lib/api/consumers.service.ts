@@ -18,6 +18,6 @@ export const ConsumersService = {
   },
   delete: async (id: string): Promise<void> => {
     // MOCK — swap with: await apiClient.delete(`/consumers/${id}`)
-    console.log('Deleting consumer:', id)
+    void id
   },
 }

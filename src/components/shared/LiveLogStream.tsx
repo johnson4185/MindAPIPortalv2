@@ -17,7 +17,10 @@ export function LiveLogStream({ maxHeight = '500px' }: LiveLogStreamProps) {
     <div>
       <div className="flex items-center justify-between mb-3">
         <div className="flex gap-2">
-          <Badge variant="green" className="text-[11px] animate-pulse-dot">● Live</Badge>
+          <Badge variant="green" className="text-[11px] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-db-green animate-pulse-dot shrink-0" />
+            Live
+          </Badge>
         </div>
         <Button variant="outline" size="sm" onClick={toggle}>
           {paused ? 'Resume' : 'Pause'}

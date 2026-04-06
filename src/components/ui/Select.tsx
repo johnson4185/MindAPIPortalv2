@@ -11,7 +11,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="space-y-1.5">
         {label && (
-          <label htmlFor={id} className="block text-[13px] font-semibold text-db-text2">
+          <label htmlFor={id} className="block text-[13px] font-bold text-db-text2">
             {label}
           </label>
         )}

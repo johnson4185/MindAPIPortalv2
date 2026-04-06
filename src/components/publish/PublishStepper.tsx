@@ -4,15 +4,14 @@ import { cn } from '@/lib/utils/cn'
 import { Check } from 'lucide-react'
 
 const steps = [
-  'Upload Spec',
-  'Select Endpoints',
-  'Basic Info',
-  'Backend',
-  'Security',
-  'Traffic Control',
-  'Transforms',
-  'Plugins',
-  'Review',
+  { label: 'Upload',    short: '1' },
+  { label: 'Basic',     short: '2' },
+  { label: 'Backend',   short: '3' },
+  { label: 'Security',  short: '4' },
+  { label: 'Traffic',   short: '5' },
+  { label: 'Transforms',short: '6' },
+  { label: 'Plugins',   short: '7' },
+  { label: 'Review',    short: '8' },
 ]
 
 interface PublishStepperProps {
@@ -22,32 +21,45 @@ interface PublishStepperProps {
 
 export function PublishStepper({ current, onStepClick }: PublishStepperProps) {
   return (
-    <div className="flex items-center gap-1 overflow-x-auto pb-1">
-      {steps.map((label, i) => {
-        const stepNum = i + 1
-        const isCompleted = stepNum < current
-        const isActive = stepNum === current
+    <div className="flex items-center w-full">
+      {steps.map((step, i) => {
+        const num      = i + 1
+        const done     = num < current
+        const active   = num === current
+
         return (
-          <button
-            key={label}
-            onClick={() => onStepClick(stepNum)}
-            className={cn(
-              'flex items-center gap-2 px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition-all',
-              isActive && 'bg-db-red-dim text-db-red2',
-              isCompleted && 'text-db-green cursor-pointer hover:bg-db-bg4',
-              !isActive && !isCompleted && 'text-db-text3 cursor-pointer hover:bg-db-bg4'
+          <div key={step.label} className="flex items-center flex-1 last:flex-none">
+            {/* Step node */}
+            <button
+              onClick={() => onStepClick(num)}
+              className="flex flex-col items-center gap-1.5 group shrink-0"
+            >
+              <span className={cn(
+                'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all',
+                active && 'bg-db-red border-db-red text-white shadow-[0_0_0_4px_rgba(37,99,235,0.12)]',
+                done   && 'bg-db-green border-db-green text-white',
+                !active && !done && 'border-db-border2 text-db-text3 bg-db-bg2 group-hover:border-db-red group-hover:text-db-red'
+              )}>
+                {done ? <Check size={14} strokeWidth={2.5} /> : num}
+              </span>
+              <span className={cn(
+                'text-[11px] font-bold whitespace-nowrap transition-colors',
+                active && 'text-db-red',
+                done   && 'text-db-text2',
+                !active && !done && 'text-db-text3'
+              )}>
+                {step.label}
+              </span>
+            </button>
+
+            {/* Connector line */}
+            {i < steps.length - 1 && (
+              <div className={cn(
+                'flex-1 h-0.5 mx-2 mb-5 rounded-full transition-colors',
+                num < current ? 'bg-db-green' : 'bg-db-border2'
+              )} />
             )}
-          >
-            <span className={cn(
-              'w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 border',
-              isActive && 'bg-db-red text-white border-db-red',
-              isCompleted && 'bg-db-green text-white border-db-green',
-              !isActive && !isCompleted && 'border-db-border2 text-db-text3'
-            )}>
-              {isCompleted ? <Check size={11} /> : stepNum}
-            </span>
-            <span className="hidden xl:inline">{label}</span>
-          </button>
+          </div>
         )
       })}
     </div>

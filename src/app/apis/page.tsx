@@ -8,8 +8,39 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { HealthBar } from '@/components/shared/HealthBar'
 import { formatNumber } from '@/lib/utils/formatters'
-import { PlusCircle, Search } from 'lucide-react'
+import { Card } from '@/components/ui/Card'
+import { PlusCircle, Search, Settings, MoreHorizontal } from 'lucide-react'
+import { useEnvStore } from '@/store/useEnvStore'
+import { useRouter } from 'next/navigation'
 import type { Api, ApiStatus } from '@/types/api.types'
+
+function ApiRowMenu({ api }: { api: Api }) {
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="relative" onClick={e => e.stopPropagation()}>
+      <button
+        onClick={() => setOpen(v => !v)}
+        className="p-1.5 rounded-lg text-db-text3 hover:text-db-text hover:bg-db-bg4 transition-colors"
+      >
+        <MoreHorizontal size={15} />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="absolute right-0 top-full mt-1 w-40 bg-white border border-db-border2 rounded-xl shadow-lg shadow-black/10 z-50 overflow-hidden py-1">
+            <button
+              onClick={() => { router.push(`/apis/${api.id}?tab=settings`); setOpen(false) }}
+              className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm font-bold text-db-text hover:bg-db-bg3 transition-colors"
+            >
+              <Settings size={13} className="text-db-text3" /> Configure
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
 
 const statusBadge: Record<ApiStatus, 'green' | 'red' | 'amber' | 'gray'> = {
   active: 'green',
@@ -19,10 +50,13 @@ const statusBadge: Record<ApiStatus, 'green' | 'red' | 'amber' | 'gray'> = {
 }
 
 export default function ApisPage() {
+  const { environment } = useEnvStore()
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
 
-  const filtered = mockApis.filter((api) => {
+  const envApis = mockApis.filter(api => api.environment === environment)
+
+  const filtered = envApis.filter((api) => {
     const matchSearch = api.name.toLowerCase().includes(search.toLowerCase()) ||
       api.description.toLowerCase().includes(search.toLowerCase())
     const matchStatus = statusFilter === 'all' || api.status === statusFilter
@@ -35,7 +69,7 @@ export default function ApisPage() {
       header: 'API Name',
       render: (row: Api) => (
         <Link href={`/apis/${row.id}`} className="group">
-          <div className="font-semibold text-db-text group-hover:text-db-red2 transition-colors">{row.name}</div>
+          <div className="font-bold text-db-text group-hover:text-db-red2 transition-colors">{row.name}</div>
           <div className="text-xs text-db-text3">{row.version} · {row.serviceId || '—'}</div>
         </Link>
       ),
@@ -76,48 +110,59 @@ export default function ApisPage() {
       header: 'Consumers',
       render: (row: Api) => <span className="font-mono text-sm">{row.consumerCount}</span>,
     },
+    {
+      key: 'actions',
+      header: '',
+      render: (row: Api) => <ApiRowMenu api={row} />,
+    },
   ]
 
   return (
     <div className="space-y-5 animate-fade-up">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight">APIs</h1>
-          <p className="text-sm text-db-text3 mt-0.5">{mockApis.length} registered APIs across all environments</p>
+          <h1 className="text-2xl font-extrabold tracking-tight">APIs</h1>
+          <p className="text-sm text-db-text3 mt-1">{envApis.length} APIs in {environment}</p>
         </div>
         <Link href="/publish">
           <Button size="sm"><PlusCircle size={14} /> Publish New API</Button>
         </Link>
       </div>
 
-      {/* Filters */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 bg-db-bg2 border border-db-border rounded-md px-3 h-9 flex-1 max-w-75">
+      {/* Status summary */}
+      <div className="flex items-center gap-2 flex-wrap">
+        {(['all', 'active', 'deprecated', 'draft'] as const).map((s) => {
+          const count = s === 'all' ? envApis.length : envApis.filter((a) => a.status === s).length
+          return (
+            <button
+              key={s}
+              onClick={() => setStatusFilter(s)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all border ${
+                statusFilter === s
+                  ? 'bg-db-red text-white border-db-red'
+                  : 'bg-db-bg2 border-db-border text-db-text2 hover:border-db-border2'
+              }`}
+            >
+              {s === 'all' ? 'All' : s}
+              <span className={`px-1.5 py-0.5 rounded text-[10px] font-black ${statusFilter===s ? 'bg-white/20 text-white' : 'bg-db-bg3 text-db-text3'}`}>{count}</span>
+            </button>
+          )
+        })}
+        <div className="ml-auto flex items-center gap-2 bg-db-bg2 border border-db-border rounded-lg px-3 h-9">
           <Search size={14} className="text-db-text3" />
           <input
             type="text"
             placeholder="Search APIs..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="bg-transparent text-sm text-db-text placeholder:text-db-text3 w-full outline-none"
+            className="bg-transparent text-sm font-bold text-db-text placeholder:text-db-text3 w-48 outline-none"
           />
-        </div>
-        <div className="flex bg-db-bg2 border border-db-border rounded-md overflow-hidden">
-          {['all', 'active', 'deprecated', 'draft'].map((s) => (
-            <button
-              key={s}
-              onClick={() => setStatusFilter(s)}
-              className={`px-3 py-1.5 text-xs font-semibold capitalize transition-all ${
-                statusFilter === s ? 'bg-db-red text-white' : 'text-db-text3 hover:text-db-text'
-              }`}
-            >
-              {s}
-            </button>
-          ))}
         </div>
       </div>
 
-      <Table columns={columns} data={filtered} keyFn={(row) => row.id} />
+      <Card className="p-0! overflow-hidden">
+        <Table columns={columns} data={filtered} keyFn={(row) => row.id} />
+      </Card>
     </div>
   )
 }

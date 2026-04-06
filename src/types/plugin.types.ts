@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react'
+
 export type PluginCategory = 'auth' | 'traffic' | 'transform' | 'observability' | 'security'
 
 export interface Plugin {
@@ -5,7 +7,7 @@ export interface Plugin {
   name: string
   slug: string
   category: PluginCategory
-  icon: string
+  icon: LucideIcon
   description: string
   enabled: boolean
   configSchema: Record<string, unknown>

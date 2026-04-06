@@ -3,19 +3,25 @@
 import { usePublishStore } from '@/store/usePublishStore'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Rocket, CheckCircle } from 'lucide-react'
+import { Rocket, FileText } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 export function Step9Review() {
   const store = usePublishStore()
-  const { basicInfo, backend, security, traffic, parsedSpec, selectedEndpointIds, transforms, isPublishing, setPublishing } = store
+  const { basicInfo, backend, security, traffic, parsedSpec, selectedEndpointIds, transforms, selectedPluginIds, isPublishing, setPublishing, setDraft } = store
 
   const handlePublish = async () => {
     setPublishing(true)
     // MOCK — swap with: await ApisService.publish(store)
     await new Promise((r) => setTimeout(r, 2000))
     setPublishing(false)
+    setDraft(false)
     toast.success('API published to Kong successfully!')
+  }
+
+  const handleSaveDraft = () => {
+    setDraft(true)
+    toast.success(`Draft saved — "${basicInfo.name || 'Untitled API'}"`)
   }
 
   const sections = [
@@ -28,6 +34,7 @@ export function Step9Review() {
     { label: 'Load Balancing', value: backend.loadBalancing },
     { label: 'Endpoints', value: `${selectedEndpointIds.size} of ${parsedSpec?.endpoints.length ?? 0} selected` },
     { label: 'Transform Rules', value: `${transforms.length} rules` },
+    { label: 'Plugins', value: `${selectedPluginIds.size} enabled` },
   ]
 
   const authMethods = [
@@ -53,8 +60,8 @@ export function Step9Review() {
       <div className="bg-db-bg3 border border-db-border rounded-xl overflow-hidden">
         {sections.map((s, i) => (
           <div key={s.label} className={`flex items-center px-5 py-3 ${i < sections.length - 1 ? 'border-b border-db-border' : ''}`}>
-            <span className="text-xs font-semibold text-db-text3 w-40 shrink-0">{s.label}</span>
-            <span className="text-sm font-medium text-db-text">{s.value}</span>
+            <span className="text-xs font-bold text-db-text3 w-40 shrink-0">{s.label}</span>
+            <span className="text-sm font-bold text-db-text">{s.value}</span>
           </div>
         ))}
       </div>
@@ -85,8 +92,8 @@ export function Step9Review() {
             <><Rocket size={16} /> Publish to Kong</>
           )}
         </Button>
-        <Button variant="outline" size="lg" disabled={isPublishing}>
-          <CheckCircle size={16} /> Save as Draft
+        <Button variant="outline" size="lg" disabled={isPublishing} onClick={handleSaveDraft}>
+          <FileText size={16} /> Save as Draft
         </Button>
       </div>
     </div>

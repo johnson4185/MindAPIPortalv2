@@ -18,12 +18,12 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 animate-fade-up max-w-3xl">
       <div>
-        <h1 className="text-xl font-extrabold tracking-tight">Settings</h1>
-        <p className="text-sm text-db-text3 mt-0.5">Global gateway and portal configuration</p>
+        <h1 className="text-2xl font-extrabold tracking-tight">Settings</h1>
+        <p className="text-sm text-db-text3 mt-1">Global gateway and portal configuration</p>
       </div>
 
       <Card>
-        <h3 className="text-sm font-bold text-db-text mb-4">Kong Gateway Connection</h3>
+        <h3 className="text-lg font-black text-db-text mb-5">Kong Gateway Connection</h3>
         <div className="space-y-4">
           <Input label="Admin API URL" value={kongUrl} onChange={(e) => setKongUrl(e.target.value)} placeholder="http://localhost:8001" />
           <div className="grid grid-cols-2 gap-4">
@@ -34,8 +34,8 @@ export default function SettingsPage() {
               onChange={(e) => setLogLevel(e.target.value)}
               options={[
                 { value: 'debug', label: 'Debug' },
-                { value: 'info', label: 'Info' },
-                { value: 'warn', label: 'Warning' },
+                { value: 'info',  label: 'Info' },
+                { value: 'warn',  label: 'Warning' },
                 { value: 'error', label: 'Error' },
               ]}
             />
@@ -44,38 +44,36 @@ export default function SettingsPage() {
       </Card>
 
       <Card>
-        <h3 className="text-sm font-bold text-db-text mb-4">Observability</h3>
-        <div className="space-y-4">
-          <div className="flex items-center justify-between p-3 bg-db-bg3 rounded-lg">
-            <div>
-              <div className="text-sm font-semibold text-db-text">Prometheus Metrics</div>
-              <div className="text-xs text-db-text3">Export metrics to /metrics endpoint</div>
+        <h3 className="text-lg font-black text-db-text mb-5">Observability</h3>
+        <div className="space-y-3">
+          {[
+            { label: 'Prometheus Metrics', desc: 'Export metrics to /metrics endpoint', value: metricsEnabled, set: setMetricsEnabled },
+            { label: 'Distributed Tracing', desc: 'Zipkin / Jaeger trace propagation',   value: tracingEnabled, set: setTracingEnabled },
+          ].map((item) => (
+            <div key={item.label} className="flex items-center justify-between p-4 bg-db-bg3 rounded-xl border border-db-border">
+              <div>
+                <div className="text-base font-bold text-db-text">{item.label}</div>
+                <div className="text-sm text-db-text3 font-bold mt-0.5">{item.desc}</div>
+              </div>
+              <Toggle enabled={item.value} onChange={item.set} />
             </div>
-            <Toggle enabled={metricsEnabled} onChange={setMetricsEnabled} />
-          </div>
-          <div className="flex items-center justify-between p-3 bg-db-bg3 rounded-lg">
-            <div>
-              <div className="text-sm font-semibold text-db-text">Distributed Tracing</div>
-              <div className="text-xs text-db-text3">Zipkin / Jaeger trace propagation</div>
-            </div>
-            <Toggle enabled={tracingEnabled} onChange={setTracingEnabled} />
-          </div>
+          ))}
         </div>
       </Card>
 
       <Card>
-        <h3 className="text-sm font-bold text-db-text mb-3">Danger Zone</h3>
-        <div className="flex items-center justify-between p-3 bg-db-red-dim/30 border border-[rgba(255,54,33,0.2)] rounded-lg">
+        <h3 className="text-lg font-black text-db-text mb-4">Danger Zone</h3>
+        <div className="flex items-center justify-between p-4 bg-db-red-dim border border-db-border2 rounded-xl">
           <div>
-            <div className="text-sm font-semibold">Reset All Configuration</div>
-            <div className="text-xs text-db-text3">This will reset all gateway settings to defaults</div>
+            <div className="text-base font-bold">Reset All Configuration</div>
+            <div className="text-sm text-db-text3 font-bold mt-0.5">This will reset all gateway settings to defaults</div>
           </div>
-          <Button variant="danger" size="sm">Reset</Button>
+          <Button variant="danger">Reset</Button>
         </div>
       </Card>
 
-      <Button onClick={() => toast.success('Settings saved')} size="lg">
-        <Save size={16} /> Save Settings
+      <Button size="lg" onClick={() => toast.success('Settings saved')}>
+        <Save size={18} /> Save Settings
       </Button>
     </div>
   )

@@ -18,10 +18,11 @@ export function Providers({ children }: { children: ReactNode }) {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: '#151922',
-            color: '#F0F4FF',
-            border: '1px solid rgba(255,255,255,0.07)',
+            background: '#FFFFFF',
+            color: '#0F172A',
+            border: '1px solid rgba(15,23,42,0.10)',
             fontSize: '14px',
+            fontWeight: '700',
           },
         }}
       />

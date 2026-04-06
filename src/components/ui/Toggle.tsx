@@ -26,7 +26,7 @@ export function Toggle({ enabled, onChange, label, className }: ToggleProps) {
           enabled ? 'left-[19px] bg-white' : 'left-[2px] bg-db-text3'
         )} />
       </div>
-      {label && <span className="text-sm font-medium text-db-text2">{label}</span>}
+      {label && <span className="text-sm font-bold text-db-text2">{label}</span>}
     </button>
   )
 }

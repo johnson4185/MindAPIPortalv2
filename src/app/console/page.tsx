@@ -1,8 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Select } from '@/components/ui/Select'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { CodeBlock } from '@/components/ui/CodeBlock'
@@ -62,37 +60,41 @@ export default function ConsolePage() {
   return (
     <div className="space-y-5 animate-fade-up">
       <div>
-        <h1 className="text-xl font-extrabold tracking-tight">Try-It Console</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight">Try-It Console</h1>
         <p className="text-sm text-db-text3 mt-0.5">Send requests through the gateway and inspect responses</p>
       </div>
 
       {/* Request Builder */}
       <Card>
-        <div className="flex gap-3 mb-4">
-          <div className="w-30">
-            <Select
-              value={method}
-              onChange={(e) => setMethod(e.target.value as HttpMethod)}
-              options={['GET', 'POST', 'PUT', 'DELETE', 'PATCH'].map((m) => ({ value: m, label: m }))}
-            />
-          </div>
-          <div className="flex-1">
-            <input
-              type="text"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              className="w-full bg-db-bg3 border border-db-border2 rounded-md px-3.5 py-2.5 text-sm text-db-text font-mono focus:border-db-red focus:outline-none transition-all"
-              placeholder="https://api.example.com/..."
-            />
-          </div>
-          <Button onClick={handleSend} disabled={loading}>
-            {loading ? (
-              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            ) : (
-              <Play size={14} />
-            )}
+        <div className="flex items-center gap-0 mb-5 bg-db-bg3 border border-db-border2 rounded-xl overflow-hidden focus-within:border-db-red focus-within:shadow-[0_0_0_3px_rgba(37,99,235,0.10)] transition-all">
+          <select
+            value={method}
+            onChange={(e) => setMethod(e.target.value as HttpMethod)}
+            className={`shrink-0 bg-transparent border-r border-db-border2 px-4 py-2.5 text-sm font-black outline-none cursor-pointer appearance-none ${
+              method === 'GET' ? 'text-db-green' :
+              method === 'POST' ? 'text-db-blue' :
+              method === 'PUT' ? 'text-db-amber' :
+              method === 'DELETE' ? 'text-[#DC2626]' :
+              'text-db-purple'
+            }`}
+          >
+            {['GET','POST','PUT','DELETE','PATCH'].map(m => <option key={m} value={m}>{m}</option>)}
+          </select>
+          <input
+            type="text"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            className="flex-1 bg-transparent px-4 py-2.5 text-sm font-mono text-db-text placeholder:text-db-text3 outline-none"
+            placeholder="https://api.example.com/..."
+          />
+          <button
+            onClick={handleSend}
+            disabled={loading}
+            className="shrink-0 flex items-center gap-2 px-5 py-2.5 bg-db-red text-white text-sm font-bold hover:bg-db-red2 transition-colors disabled:opacity-60"
+          >
+            {loading ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Play size={14} />}
             Send
-          </Button>
+          </button>
         </div>
 
         {/* Request Tabs */}
@@ -101,7 +103,7 @@ export default function ConsolePage() {
             <button
               key={t}
               onClick={() => setActiveTab(t)}
-              className={`px-3 py-2 text-xs font-semibold capitalize -mb-px border-b-2 transition-all ${
+              className={`px-3 py-2 text-xs font-bold capitalize -mb-px border-b-2 transition-all ${
                 activeTab === t ? 'text-db-red2 border-db-red' : 'text-db-text3 border-transparent'
               }`}
             >
@@ -139,7 +141,7 @@ export default function ConsolePage() {
               <button
                 key={t}
                 onClick={() => setRespTab(t)}
-                className={`px-3 py-2 text-xs font-semibold capitalize -mb-px border-b-2 transition-all ${
+                className={`px-3 py-2 text-xs font-bold capitalize -mb-px border-b-2 transition-all ${
                   respTab === t ? 'text-db-red2 border-db-red' : 'text-db-text3 border-transparent'
                 }`}
               >
@@ -155,7 +157,7 @@ export default function ConsolePage() {
             <div className="space-y-1.5 font-mono text-sm">
               {Object.entries(response.headers).map(([key, val]) => (
                 <div key={key} className="flex gap-2">
-                  <span className="text-db-blue font-semibold">{key}:</span>
+                  <span className="text-db-blue font-bold">{key}:</span>
                   <span className="text-db-text2">{val}</span>
                 </div>
               ))}

@@ -25,9 +25,9 @@ export function Modal({ open, onClose, title, children, footer, className }: Mod
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[600] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+    <div className="fixed inset-0 z-[600] flex items-center justify-center bg-black/30 backdrop-blur-sm animate-fade-in" onClick={onClose}>
       <div
-        className={cn('bg-db-bg2 border border-db-border2 rounded-xl w-[560px] max-w-[95vw] max-h-[88vh] overflow-y-auto shadow-[0_40px_100px_rgba(0,0,0,0.8)] animate-fade-up', className)}
+        className={cn('bg-db-bg2 border border-db-border2 rounded-xl w-[560px] max-w-[95vw] max-h-[88vh] overflow-y-auto shadow-[0_20px_60px_rgba(0,0,0,0.15)] animate-fade-up', className)}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-5 border-b border-db-border sticky top-0 bg-db-bg2 z-10">

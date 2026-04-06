@@ -22,11 +22,11 @@ export const ApisService = {
   },
   delete: async (id: string): Promise<void> => {
     // MOCK — swap with: await apiClient.delete(`/apis/${id}`)
-    console.log('Deleting API:', id)
+    void id
   },
   publish: async (payload: unknown): Promise<{ serviceId: string; routeIds: string[] }> => {
     // MOCK — swap with: return (await apiClient.post('/apis/publish', payload)).data
-    console.log('Publishing to Kong:', payload)
+    void payload
     await new Promise(r => setTimeout(r, 1500))
     return { serviceId: 'svc_' + Date.now(), routeIds: ['route_1', 'route_2'] }
   },

@@ -79,6 +79,7 @@ interface PublishState {
   security: SecurityForm
   traffic: TrafficForm
   transforms: TransformRule[]
+  selectedPluginIds: Set<string>
   isDraft: boolean
   isPublishing: boolean
 
@@ -94,7 +95,9 @@ interface PublishState {
   updateTraffic: (data: Partial<TrafficForm>) => void
   addTransformRule: (rule: Omit<TransformRule, 'id'>) => void
   removeTransformRule: (id: string) => void
+  togglePlugin: (id: string) => void
   setPublishing: (val: boolean) => void
+  setDraft: (val: boolean) => void
   reset: () => void
 }
 
@@ -168,6 +171,7 @@ export const usePublishStore = create<PublishState>((set, get) => ({
   security: defaultSecurity,
   traffic: defaultTraffic,
   transforms: [],
+  selectedPluginIds: new Set<string>(['plg_001', 'plg_002', 'plg_006', 'plg_008', 'plg_009', 'plg_011', 'plg_012', 'plg_013', 'plg_016', 'plg_017', 'plg_018']),
   isDraft: false,
   isPublishing: false,
 
@@ -221,7 +225,15 @@ export const usePublishStore = create<PublishState>((set, get) => ({
     transforms: state.transforms.filter(t => t.id !== id),
   })),
 
+  togglePlugin: (id) => set((state) => {
+    const next = new Set(state.selectedPluginIds)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    return { selectedPluginIds: next }
+  }),
+
   setPublishing: (val) => set({ isPublishing: val }),
+  setDraft: (val) => set({ isDraft: val }),
 
   reset: () => set({
     currentStep: 1,
@@ -233,6 +245,7 @@ export const usePublishStore = create<PublishState>((set, get) => ({
     security: defaultSecurity,
     traffic: defaultTraffic,
     transforms: [],
+    selectedPluginIds: new Set<string>(['plg_001', 'plg_002', 'plg_006', 'plg_008', 'plg_009', 'plg_011', 'plg_012', 'plg_013', 'plg_016', 'plg_017', 'plg_018']),
     isDraft: false,
     isPublishing: false,
   }),
